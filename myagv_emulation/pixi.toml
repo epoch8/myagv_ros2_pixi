@@ -1,0 +1,16 @@
+# force rebuild 2
+
+[package]
+version = "0.1.6"
+
+[package.build.backend]
+channels = [
+  "https://prefix.dev/pixi-build-backends",
+  "https://prefix.dev/conda-forge",
+  "robostack-humble",
+]
+name = "pixi-build-ros"
+version = "*"
+
+[package.build.config]
+distro = "humble"

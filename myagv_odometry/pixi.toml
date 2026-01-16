@@ -1,0 +1,36 @@
+[package]
+version = "0.1.1_fix.3"
+
+# See https://discord.com/channels/1082332781146800168/1420692214136442960
+[package.host-dependencies]
+ros-humble-myagv-description = { path = "../myagv_description" }
+
+[package.run-dependencies]
+ros-humble-myagv-description = { path = "../myagv_description" }
+
+[package.build-dependencies]
+cmake = "3.28.*"
+boost-cpp = "1.70.*"
+ros-humble-myagv-description = { path = "../myagv_description" }
+
+[package.build.backend]
+channels = [
+  "https://prefix.dev/pixi-build-backends",
+  "https://prefix.dev/conda-forge",
+  "robostack-humble",
+]
+name = "pixi-build-ros"
+version = "*"
+
+[package.build.config]
+distro = "humble"
+# I wish it worked
+# https://discord.com/channels/1082332781146800168/1419394028926926983
+# https://github.com/prefix-dev/pixi-build-backends/pull/367
+# extra-input-globs = [
+#     "launch/**",
+#     "config/**",
+# ]
+extra-package-mappings = [
+    { mapping.myagv_description.ros = ["myagv_description"] }
+]

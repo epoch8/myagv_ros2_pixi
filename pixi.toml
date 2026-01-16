@@ -1,0 +1,64 @@
+[workspace]
+authors = ["Andrey Tatarinov <a@tatarinov.co>"]
+channels = ["robostack-humble", "conda-forge"]
+name = "myagv-ros2"
+platforms = ["linux-64", "linux-aarch64"]
+version = "0.1.0"
+preview = ["pixi-build"]
+
+[activation]
+
+[feature.base.dependencies]
+ros-humble-ros-base = "*"
+ros-humble-joint-state-publisher = "*"
+ros-humble-robot-localization = "*"
+ros-humble-foxglove-bridge = "*"
+ros-humble-slam-toolbox = "*"
+ros-humble-cartographer-ros = "*"
+ros-humble-rviz2 = "*"
+ros-humble-teleop-twist-keyboard = "*"
+
+ros-humble-myagv-description = { path = "myagv_description" }
+
+[feature.base.tasks]
+teleop = "ros2 run teleop_twist_keyboard teleop_twist_keyboard"
+mapping = "ros2 launch slam_toolbox online_async_launch.py"
+foxglove = "ros2 launch foxglove_bridge foxglove_bridge_launch.xml"
+
+[feature.myagv]
+platforms = ["linux-aarch64"]
+
+[feature.myagv.activation]
+
+[feature.myagv.tasks]
+start_lidar = "sudo $(pixi run -e myagv which python) myagv_odometry/scripts/start_ydlidar.py"
+stop_lidar = "sudo $(pixi run -e myagv which python) myagv_odometry/scripts/close_ydlidar.py"
+
+active = { cmd="ros2 launch myagv_odometry  myagv_active.launch.py", depends-on=["start_lidar"] }
+
+[feature.myagv.dependencies]
+python = "<3.12"
+ros-humble-ydlidar-ros2-driver = { path = "./vendor/ydlidar_ros2_driver" }
+ros-humble-myagv-odometry = { path = "./myagv_odometry" }
+ros-humble-v4l2-camera = "*"
+
+[feature.myagv.pypi-dependencies]
+rpi-gpio = ">=0.7.1, <0.8"
+
+[feature.emulation.dependencies]
+ros-humble-desktop = "*"
+ros-humble-ros-gz = "*"
+ros-humble-ros-gz-bridge = "*"
+ros-humble-ros-gz-sim = "*"
+ros-humble-myagv-emulation = { path = "myagv_emulation" }
+ros-humble-v4l2-camera = "*"
+
+[feature.emulation.tasks]
+gazebo = "ros2 launch myagv_emulation spawn_gazebo_robot.launch.py"
+
+[feature.dev.pypi-dependencies]
+ruff = "*"
+
+[environments]
+emulation = { features = ["base", "emulation", "dev"] }
+myagv = { features = ["base", "myagv", "dev"] }
