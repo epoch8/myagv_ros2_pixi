@@ -1,0 +1,21 @@
+[package]
+name = "ydlidar"
+version = "1.2.4"
+
+[package.build.backend]
+name = "pixi-build-cmake"
+version = "*"
+channels = [
+    "https://prefix.dev/pixi-build-backends",
+    "https://prefix.dev/conda-forge"
+]
+
+[package.build-dependencies]
+cmake = "3.28.*"
+gcc = ">=15.1.0,<15.2"
+gxx = ">=15.1.0,<15.2"
+
+[package.host-dependencies]
+python = "3.11.*"
+libboost-devel = "1.86.*"
+swig = "*"

@@ -1,0 +1,24 @@
+[package.build.backend]
+channels = [
+  "https://prefix.dev/pixi-build-backends",
+  "https://prefix.dev/conda-forge",
+  "robostack-humble",
+]
+name = "pixi-build-ros"
+version = "*"
+
+[package.build-dependencies]
+cmake = "3.28.*"
+gcc = ">=15.1.0,<15.2"
+gxx = ">=15.1.0,<15.2"
+
+[package.host-dependencies]
+ydlidar = { path = "../YDLidar-SDK" }
+libboost-devel = "*"
+swig = "*"
+
+[package.run-dependencies]
+ydlidar = { path = "../YDLidar-SDK" }
+
+[package.build.config]
+distro = "humble"
