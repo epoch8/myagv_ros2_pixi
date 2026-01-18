@@ -9,6 +9,8 @@ preview = ["pixi-build"]
 [activation]
 
 [feature.base.dependencies]
+python = "3.11.*"
+
 ros-humble-ros-base = "*"
 ros-humble-joint-state-publisher = "*"
 ros-humble-robot-localization = "*"
@@ -37,13 +39,10 @@ stop_lidar = "sudo $(pixi run -e myagv which python) myagv_odometry/scripts/clos
 active = { cmd="ros2 launch myagv_odometry  myagv_active.launch.py", depends-on=["start_lidar"] }
 
 [feature.myagv.dependencies]
-python = "<3.12"
 ros-humble-ydlidar-ros2-driver = { path = "./vendor/ydlidar_ros2_driver" }
 ros-humble-myagv-odometry = { path = "./myagv_odometry" }
 ros-humble-v4l2-camera = "*"
-
-[feature.myagv.pypi-dependencies]
-rpi-gpio = ">=0.7.1, <0.8"
+rpi-gpio = {path = "./vendor/rpi-gpio"}
 
 [feature.emulation.dependencies]
 ros-humble-desktop = "*"
