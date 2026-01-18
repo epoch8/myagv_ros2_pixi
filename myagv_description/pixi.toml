@@ -9,3 +9,8 @@ version = ">=0.1.0"
 
 [package.build.config]
 distro = "humble"
+extra-input-globs = [
+    "configs/**",
+    "meshes/**",
+    "urdf/**",
+]

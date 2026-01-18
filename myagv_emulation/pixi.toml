@@ -9,3 +9,8 @@ version = "*"
 
 [package.build.config]
 distro = "humble"
+extra-input-globs = [
+    "launch/**",
+    "config/**",
+    "urdf/**",
+]
