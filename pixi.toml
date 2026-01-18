@@ -17,8 +17,6 @@ ros-humble-robot-localization = "*"
 ros-humble-foxglove-bridge = "*"
 ros-humble-slam-toolbox = "*"
 ros-humble-cartographer-ros = "*"
-ros-humble-rviz2 = "*"
-ros-humble-teleop-twist-keyboard = "*"
 
 ros-humble-myagv-description = { path = "myagv_description" }
 
@@ -49,8 +47,12 @@ ros-humble-desktop = "*"
 ros-humble-ros-gz = "*"
 ros-humble-ros-gz-bridge = "*"
 ros-humble-ros-gz-sim = "*"
-ros-humble-myagv-emulation = { path = "myagv_emulation" }
 ros-humble-v4l2-camera = "*"
+ros-humble-myagv-emulation = { path = "myagv_emulation" }
+
+[feature.basestation.dependencies]
+ros-humble-rviz2 = "*"
+ros-humble-teleop-twist-keyboard = "*"
 
 [feature.emulation.tasks]
 gazebo = "ros2 launch myagv_emulation spawn_gazebo_robot.launch.py"
@@ -59,5 +61,5 @@ gazebo = "ros2 launch myagv_emulation spawn_gazebo_robot.launch.py"
 ruff = "*"
 
 [environments]
-emulation = { features = ["base", "emulation", "dev"] }
+emulation = { features = ["base", "basestation", "emulation", "dev"] }
 myagv = { features = ["base", "myagv", "dev"] }

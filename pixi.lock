@@ -2003,7 +2003,6 @@ environments:
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-rviz-default-plugins-11.2.18-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-rviz-ogre-vendor-11.2.18-np126py311ha9b9805_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-rviz-rendering-11.2.18-np126py311hbdd918e_13.conda
-      - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-rviz2-11.2.18-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-sensor-msgs-4.9.0-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-sensor-msgs-py-4.9.0-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-shape-msgs-4.9.0-np126py311hbdd918e_13.conda
@@ -2018,7 +2017,6 @@ environments:
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-std-msgs-4.9.0-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-std-srvs-4.9.0-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-stereo-msgs-4.9.0-np126py311hbdd918e_13.conda
-      - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-teleop-twist-keyboard-2.4.0-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-tf2-0.25.14-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-tf2-bullet-0.25.14-np126py311hbdd918e_13.conda
       - conda: https://conda.anaconda.org/robostack-humble/linux-aarch64/ros-humble-tf2-eigen-0.25.14-np126py311hbdd918e_13.conda
