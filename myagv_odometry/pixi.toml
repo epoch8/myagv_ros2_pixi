@@ -13,6 +13,7 @@ ros-humble-myagv-description = { path = "../myagv_description" }
 
 [package.run-dependencies]
 ros-humble-myagv-description = { path = "../myagv_description" }
+rpi-gpio = {path = "../vendor/rpi-gpio"}
 
 [package.build-dependencies]
 cmake = "3.28.*"

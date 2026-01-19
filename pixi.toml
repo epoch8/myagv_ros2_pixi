@@ -40,7 +40,6 @@ active = { cmd="ros2 launch myagv_odometry  myagv_active.launch.py", depends-on=
 ros-humble-ydlidar-ros2-driver = { path = "./vendor/ydlidar_ros2_driver" }
 ros-humble-myagv-odometry = { path = "./myagv_odometry" }
 ros-humble-v4l2-camera = "*"
-rpi-gpio = {path = "./vendor/rpi-gpio"}
 
 [feature.emulation.dependencies]
 ros-humble-desktop = "*"

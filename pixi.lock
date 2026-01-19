@@ -2114,11 +2114,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zstd-1.5.7-h85ac4a6_6.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zziplib-0.13.69-h650d8d0_2.conda
       - conda: ./myagv_odometry
-      - conda: ./vendor/rpi-gpio
       - conda: ./vendor/ydlidar_ros2_driver
       - conda: myagv_description
         build: he8cfe8b_0
       - conda: vendor/YDLidar-SDK
+      - conda: vendor/rpi-gpio
       - pypi: https://files.pythonhosted.org/packages/c3/e8/67f5fcbbaee25e8fc3b56cc33e9892eca7ffe09f773c8e5907757a7e3bdb/ruff-0.14.13-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_libgcc_mutex-0.1-conda_forge.tar.bz2
@@ -16856,6 +16856,7 @@ packages:
     target_platform: linux-aarch64
   depends:
   - ros-humble-myagv-description
+  - rpi-gpio
   - ros-humble-robot-localization
   - ros-humble-robot-state-publisher
   - ros-humble-rclcpp
@@ -16877,6 +16878,8 @@ packages:
   sources:
     ros-humble-myagv-description:
       path: ../myagv_description
+    rpi-gpio:
+      path: ../vendor/rpi-gpio
 - conda: https://conda.anaconda.org/robostack-humble/linux-64/ros-humble-nav-msgs-4.9.0-np126py311hbc2a38a_13.conda
   sha256: 2038c336d5162ec244ba9b74d5aba7aca97789629a632b552903a937465a430e
   md5: 2c710e43b1d0551bb33929ee18654345
@@ -25385,7 +25388,7 @@ packages:
   - pkg:pypi/rospkg?source=hash-mapping
   size: 31852
   timestamp: 1766125246079
-- conda: ./vendor/rpi-gpio
+- conda: vendor/rpi-gpio
   name: rpi-gpio
   version: 0.7.1
   build: he8cfe8b_0
