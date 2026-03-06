@@ -1,11 +1,10 @@
 [package.build.backend]
 channels = [
-  "https://prefix.dev/pixi-build-backends",
   "https://prefix.dev/conda-forge",
   "robostack-humble",
 ]
 name = "pixi-build-ros"
-version = "*"
+version = "0.3.5.*"
 
 # See https://discord.com/channels/1082332781146800168/1420692214136442960
 [package.host-dependencies]
@@ -16,6 +15,7 @@ ros-humble-myagv-description = { path = "../myagv_description" }
 rpi-gpio = {path = "../vendor/rpi-gpio"}
 
 [package.build-dependencies]
+py-pixi-build-backend = "0.4.1.*"
 cmake = "3.28.*"
 boost-cpp = "1.70.*"
 ros-humble-myagv-description = { path = "../myagv_description" }

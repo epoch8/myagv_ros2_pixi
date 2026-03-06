@@ -10,6 +10,8 @@ preview = ["pixi-build"]
 
 [feature.base.dependencies]
 python = "3.11.*"
+pixi-build-ros = "0.3.5.*"
+py-pixi-build-backend = "0.4.1.*"
 
 ros-humble-ros-base = "*"
 ros-humble-joint-state-publisher = "*"
@@ -21,7 +23,7 @@ ros-humble-cartographer-ros = "*"
 ros-humble-myagv-description = { path = "myagv_description" }
 
 [feature.base.tasks]
-teleop = "ros2 run teleop_twist_keyboard teleop_twist_keyboard"
+teleop = "ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p speed:=0.20 -p turn:=0.50"
 mapping = "ros2 launch slam_toolbox online_async_launch.py"
 foxglove = "ros2 launch foxglove_bridge foxglove_bridge_launch.xml"
 
@@ -40,6 +42,7 @@ active = { cmd="ros2 launch myagv_odometry  myagv_active.launch.py", depends-on=
 ros-humble-ydlidar-ros2-driver = { path = "./vendor/ydlidar_ros2_driver" }
 ros-humble-myagv-odometry = { path = "./myagv_odometry" }
 ros-humble-v4l2-camera = "*"
+ros-humble-teleop-twist-keyboard = "*"
 
 [feature.emulation.dependencies]
 ros-humble-desktop = "*"
@@ -48,6 +51,9 @@ ros-humble-ros-gz-bridge = "*"
 ros-humble-ros-gz-sim = "*"
 ros-humble-v4l2-camera = "*"
 ros-humble-myagv-emulation = { path = "myagv_emulation" }
+
+[feature.emulation]
+platforms = ["linux-64"]
 
 [feature.basestation.dependencies]
 ros-humble-rviz2 = "*"
@@ -60,5 +66,5 @@ gazebo = "ros2 launch myagv_emulation spawn_gazebo_robot.launch.py"
 ruff = "*"
 
 [environments]
-emulation = { features = ["base", "basestation", "emulation", "dev"] }
-myagv = { features = ["base", "myagv", "dev"] }
+emulation = { features = ["base", "basestation", "emulation", "dev"], solve-group = "emulation" }
+myagv = { features = ["base", "myagv", "dev"], solve-group = "myagv" }

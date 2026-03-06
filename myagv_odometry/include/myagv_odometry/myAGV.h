@@ -18,8 +18,8 @@
 
 #define twoKpDef	1.0f				// (2.0f * 0.5f)	// 2 * proportional gain
 #define twoKiDef	0.0f				// (2.0f * 0.0f)	// 2 * integral gain
-#define TOTAL_RECEIVE_SIZE 43         	// 43 RECEIVE_SIZE //The length of the data sent by the esp32
-#define OFFSET_COUNT 	200
+#define TOTAL_RECEIVE_SIZE 43         	// 43-byte packet with IMU data from controller
+#define move_cmd 267                    // motion command id for picoMain>=1.2 protocol
 
 class MyAGV : public rclcpp::Node{
 public:
@@ -37,6 +37,7 @@ private:
 	void restore();
 	void restoreRun();
 	void clearSerialBuffer();
+	void setAutoReportState(bool state);
 
 	bool initialized = false;
 

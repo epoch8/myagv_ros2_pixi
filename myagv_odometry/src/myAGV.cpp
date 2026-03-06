@@ -1,14 +1,15 @@
-#include <vector>
 #include <iostream>
 #include <iomanip>
-#include <time.h>
+#include <array>
+#include <cmath>
+#include <thread>
 
 #include "myagv_odometry/myAGV.h"
 
 const unsigned char header[2] = { 0xfe, 0xfe };
 
 boost::asio::io_service iosev;
-boost::asio::serial_port sp(iosev, "/dev/ttyAMA3");
+boost::asio::serial_port sp(iosev, "/dev/ttyAMA2");
 
 std::array<double, 36> odom_pose_covariance = {
     {1e-9, 0, 0, 0, 0, 0,
@@ -33,7 +34,7 @@ MyAGV::MyAGV(const std::string &node_name) : Node(node_name)
 
 MyAGV::~MyAGV()
 {
-    ;
+    setAutoReportState(0);
 }
 
 bool MyAGV::init()
@@ -52,6 +53,7 @@ bool MyAGV::init()
     pub_odom = create_publisher<nav_msgs::msg::Odometry>("odom", 50); // used to be 50  
     pub_voltage = create_publisher<std_msgs::msg::Float32>("voltage", 10);
     pub_voltage_backup = create_publisher<std_msgs::msg::Float32>("voltage_backup", 10);
+    setAutoReportState(1);
     restore(); //first restore,abort current err,don't restore
     return true;
 }
@@ -232,13 +234,17 @@ void MyAGV::writeSpeed(double movex, double movey, double rot)
     char buf[8] = { 0 };
     buf[0] = header[0];
     buf[1] = header[1];
-    buf[2] = x_send;
-    buf[3] = y_send;
-    buf[4] = rot_send;
-    buf[5] = check;
+    buf[2] = move_cmd >> 8;
+    buf[3] = move_cmd & 0xff;
+    buf[4] = x_send;
+    buf[5] = y_send;
+    buf[6] = rot_send;
+    check = (buf[2] + buf[3] + buf[4] + buf[5] + buf[6]) & 0xff;
+    buf[7] = check;
 
     boost::asio::write(sp, boost::asio::buffer(buf));
 }
+
 
 void MyAGV::Publish_Voltage()
 {
@@ -346,4 +352,28 @@ void MyAGV::execute(double linearX, double linearY, double angularZ)
         Publish_Voltage();
     } 
     lastTime = currentTime;
+}
+
+void MyAGV::setAutoReportState(bool state)
+{
+    // Motor auto report
+    unsigned char cmd[6] = {0xfe, 0xfe, 0x01, 0x0c, state, 0x0e};
+    short cmd_sum = 0;
+
+    std::cout << "setAutoReportState sending data: ";
+    for (int i = 0; i < 6; ++i) 
+    {
+        if (i >= 2 && i != 5) {
+            cmd_sum += cmd[i];
+	    }
+        if (i != 5)
+            std::cout << std::hex << std::setfill('0') << std::setw(2) << (int)(cmd[i]) << " ";
+    }
+    if (!state)
+        cmd[5] = cmd_sum & 0xff;
+    std::cout << std::hex << std::setfill('0') << std::setw(2) << (int)(cmd[5]) << " ";
+    // Write command data to the serial port
+    boost::asio::write(sp, boost::asio::buffer(cmd));
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    return;
 }

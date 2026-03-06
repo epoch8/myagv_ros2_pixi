@@ -1,11 +1,13 @@
 [package.build.backend]
 channels = [
-  "https://prefix.dev/pixi-build-backends",
   "https://prefix.dev/conda-forge",
   "robostack-humble",
 ]
 name = "pixi-build-ros"
-version = ">=0.1.0"
+version = "0.3.5.*"
+
+[package.build-dependencies]
+py-pixi-build-backend = "0.4.1.*"
 
 [package.build.config]
 distro = "humble"
